@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kを組み立てる練習｜飽和水蒸気量と湿度（中２理科）</title>
+<meta name="description" content="追Qの答えの組み立て（K）を、構造図の枠にカードを入れて何度も練習する。中２理科「天気とその変化」飽和水蒸気量と湿度。">
+<meta property="og:title" content="Kを組み立てる練習｜飽和水蒸気量と湿度">
+<meta property="og:description" content="構造図の枠にカードを入れて、説明の組み立てを練習する（中２理科）">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ground:#1b2a4a; --on-ground:#ffffff;
+  --ink:#24293f; --ink-soft:#5f5a52;
+  --panel:#ffffff;
+  --card:#dcebf8; --card-ink:#1d3557;
+  --empty:#a89a83;
+  --ok:#d3eed8; --ok-ink:#1e6b34;
+  --ng:#fbdfe2; --ng-line:#c0303c;
+  --given:#efe7da;
+  --yama:#e3b33c;
+}
+body.look1{ --ground:#f4ece0; --on-ground:#24293f; }
+body.look3{ --ground:#e3b33c; --on-ground:#24293f; }
+*{box-sizing:border-box;}
+html,body{margin:0;}
+body{
+  background:var(--ground); color:var(--ink);
+  font-family:'UD デジタル 教科書体 N-R','UD Digi Kyokasho N-R','Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic','Meiryo',sans-serif;
+  -webkit-tap-highlight-color:transparent;
+}
+h1,.tab,.btn,.qhead,.result{font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic','Meiryo',sans-serif;}
+.wrap{max-width:1240px; margin:0 auto; padding:10px 16px 12px;}
+header{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:10px; color:var(--on-ground);}
+h1{font-size:22px; font-weight:900; margin:0; letter-spacing:.04em;}
+.sub{font-size:14px; font-weight:700; opacity:.85;}
+.tabs{display:flex; gap:8px; flex-wrap:wrap; margin-left:auto;}
+.tab{border:3px solid transparent; background:var(--panel); color:var(--ink); border-radius:12px; padding:8px 14px; font-size:15px; font-weight:700; cursor:pointer; min-height:44px; transition:transform .08s;}
+.tab:active{transform:translateY(4px);}
+.tab.on{box-shadow:inset 0 0 0 3px var(--ink);}
+.panel{background:var(--panel); border-radius:18px; padding:14px 18px 16px;}
+.qline{display:flex; gap:10px; align-items:baseline; flex-wrap:wrap; margin-bottom:4px;}
+.qhead{display:inline-block; min-width:28px; text-align:center; font-weight:900; font-size:15px; background:var(--ink); color:#fff; border-radius:8px; padding:2px 8px;}
+.qtext{font-size:20px; font-weight:700;}
+.nline{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:6px 0 2px;}
+.nword{font-size:15px; background:var(--given); border-radius:8px; padding:3px 10px;}
+.main{display:grid; grid-template-columns:minmax(0,1.75fr) minmax(250px,1fr); gap:16px; margin-top:12px; align-items:start;}
+@media (max-width:860px){ .main{grid-template-columns:1fr; gap:10px;} .tabs{margin-left:0;} .frame svg{max-height:52vh;} }
+.frame svg{display:block; width:100%; height:auto; max-height:calc(100vh - 232px); min-height:320px;}
+.slot{cursor:pointer;}
+.slot text{font-size:16px; fill:var(--ink); pointer-events:none;}
+.slot.filled text{fill:var(--card-ink); font-weight:700;}
+.slot.peek text{fill:#8a8070;}
+.conn{font-size:14px; fill:var(--ink-soft);}
+body.noconn .conn{display:none;}
+.side{display:flex; flex-direction:column; gap:12px;}
+.trayhead{font-size:14px; font-weight:700; color:var(--ink-soft); font-family:'Zen Maru Gothic',sans-serif;}
+.tray{display:flex; flex-wrap:wrap; gap:6px; align-content:flex-start; min-height:120px;}
+.card{border:3px solid transparent; background:var(--card); color:var(--card-ink); border-radius:10px; padding:5px 10px; font-size:15.5px; font-weight:700; font-family:inherit; cursor:pointer; min-height:40px; text-align:left; transition:transform .08s;}
+.card:active{transform:translateY(4px);}
+.card.sel{border-color:var(--ink);}
+.btns{display:flex; gap:8px; flex-wrap:wrap;}
+.btn{border:none; border-radius:12px; padding:10px 16px; font-size:16px; font-weight:900; cursor:pointer; min-height:46px; transition:transform .08s; background:var(--given); color:var(--ink);}
+.btn:active{transform:translateY(4px);}
+.btn.main-btn{background:var(--yama); color:#2b2100;}
+.btn.on{outline:3px solid var(--ink); outline-offset:-3px;}
+.result{min-height:48px; font-size:17px; font-weight:900; line-height:1.4;}
+.result.ok{color:var(--ok-ink);} .result.ng{color:var(--ng-line);}
+.sbox{background:var(--given); border-radius:12px; padding:10px 12px; font-size:16px; line-height:1.8;}
+.sbox b{font-family:'Zen Maru Gothic',sans-serif;}
+.hidden{display:none !important;}
+.legend{font-size:13px; color:var(--ink-soft); line-height:1.5;}
+.foot{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px;}
+.btn.small{font-size:14px; padding:8px 12px; min-height:40px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Kを組み立てる練習</h1>
+    <span class="sub">飽和水蒸気量と湿度</span>
+    <nav class="tabs" id="tabs"></nav>
+  </header>
+  <div class="panel">
+    <div class="qline"><span class="qhead">Q</span><span class="qtext" id="qtext"></span></div>
+    <div class="nline"><span class="qhead">N</span><span id="nwords" style="display:flex;gap:6px;flex-wrap:wrap"></span></div>
+    <div class="main">
+      <div class="frame"><svg id="map" viewBox="0 0 640 520" role="img" aria-label="組み立ての枠"></svg>
+        <div class="foot">
+          <button class="btn small on" id="conn">つなぎの言葉</button>
+          <button class="btn small" id="peek">見本を見る</button>
+          <span class="legend">横にならぶ枠＝同時に考えること（並列）。矢印＝「だから」の順番。</span>
+        </div>
+      </div>
+      <div class="side">
+        <div>
+          <div class="trayhead">カードをえらんで → 枠をタップ（入れた枠をタップすると もどる）</div>
+          <div class="tray" id="tray"></div>
+        </div>
+        <div class="btns">
+          <button class="btn main-btn" id="check">答え合わせ</button>
+          <button class="btn" id="reset">まぜなおす</button>
+        </div>
+        <div class="result" id="result"></div>
+        <div class="btns" id="after"></div>
+        <div class="sbox hidden" id="sbox"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const P = [
+ { tab:'① 息が白い', q:'冬の朝に息を吐くと白くなるのはなぜか', n:['気温','露点','飽和水蒸気量','息に含まれる水蒸気量'],
+   slots:[['a','L',0,'吐いた息'],['b','R',0,'冬の朝'],['c','R',1,'気温が低い'],
+          ['d','L',2,'息に含まれる水蒸気量が多い'],['e','R',2,'飽和水蒸気量が小さい'],
+          ['f','C',3,'吐いた息が外の空気で冷やされる'],['g','C',4,'露点より低い温度になる'],
+          ['h','C',5,'小さな水滴になる'],['i','C',6,'白く見える']],
+   fixed:[],
+   arrows:[['a','d','体の中であたためられている'],['b','c',''],['c','e','温度が低いと'],['f','g',''],['g','h','含みきれなくなった水蒸気が'],['h','i','']],
+   splits:[], merges:[[['d','e'],'f','']], swap:null,
+   decoys:['気温が高い','飽和水蒸気量が大きい'],
+   s:'冬の朝は気温が低く、飽和水蒸気量が小さい。息には水蒸気が多く含まれているので、吐いた息が冷やされて露点より低い温度になると、含みきれなくなった水蒸気が小さな水滴になる。この水滴が白く見える。' },
+ { tab:'② コップの汗', q:'コップに氷水が入っていると汗をかく（結露する）のはなぜか', n:['コップの周りの温度','氷水','露点','飽和水蒸気量','空気中の水蒸気量'],
+   slots:[['a','C',0,'氷水'],['b','C',1,'コップの周りの温度が下がる'],['c','C',2,'露点より低い温度になる'],
+          ['d','L',3,'空気中の水蒸気量'],['e','R',3,'飽和水蒸気量'],['f','L',4,'そのまま'],['g','R',4,'小さくなる'],
+          ['h','C',5,'含みきれなくなった水蒸気が水滴になる'],['i','C',6,'コップの表面につく（結露）']],
+   fixed:[],
+   arrows:[['a','b','コップを冷やす'],['b','c','周りの空気が冷やされて'],['d','f',''],['e','g',''],['h','i','']],
+   splits:[['c',['d','e']]], merges:[[['f','g'],'h','飽和水蒸気量より水蒸気量のほうが多い']], swap:[['d','f'],['e','g']],
+   decoys:['大きくなる','露点より高い温度になる'],
+   s:'氷水でコップの周りの空気が冷やされ、温度が露点より低くなる。すると、その温度の飽和水蒸気量より空気中の水蒸気量のほうが多くなり、含みきれなくなった水蒸気が水滴となってコップの表面につく（結露する）。' },
+ { tab:'③ 湿度を上げる', q:'加湿せずに、湿度を上げる方法とその理由は？', n:['飽和水蒸気量','室温','水蒸気量','割合'],
+   slots:[['b','L',1,'加湿しない'],['c','R',1,'室温を下げる'],['d','L',2,'水蒸気量（わられる数）'],['e','R',2,'飽和水蒸気量（わる数）'],
+          ['f','L',3,'そのまま'],['g','R',3,'小さくなる'],['h','C',4,'水蒸気量の割合が大きくなる'],['i','C',5,'湿度が上がる']],
+   fixed:[['a','C',0,'湿度〔％〕＝水蒸気量÷飽和水蒸気量×１００']],
+   arrows:[['b','d',''],['c','e',''],['d','f',''],['e','g',''],['h','i','']],
+   splits:[['a',['b','c']]], merges:[[['f','g'],'h','']], swap:[['b','d','f'],['c','e','g']],
+   decoys:['室温を上げる','大きくなる'],
+   s:'室温を下げる。空気中の水蒸気量が同じでも、室温が下がると飽和水蒸気量が小さくなるので、飽和水蒸気量に対する水蒸気量の割合（湿度）が大きくなるから。' },
+ { tab:'④ 湿度を下げる', q:'室温を変えずに、湿度を下げる方法とその理由は？', n:['飽和水蒸気量','室温','水蒸気量','割合'],
+   slots:[['b','L',1,'室温を変えない'],['c','R',1,'除湿機などで水蒸気をとりのぞく'],['d','L',2,'飽和水蒸気量（わる数）'],['e','R',2,'水蒸気量（わられる数）'],
+          ['f','L',3,'そのまま'],['g','R',3,'小さくなる'],['h','C',4,'水蒸気量の割合が小さくなる'],['i','C',5,'湿度が下がる']],
+   fixed:[['a','C',0,'湿度〔％〕＝水蒸気量÷飽和水蒸気量×１００']],
+   arrows:[['b','d',''],['c','e',''],['d','f',''],['e','g',''],['h','i','']],
+   splits:[['a',['b','c']]], merges:[[['f','g'],'h','']], swap:[['b','d','f'],['c','e','g']],
+   decoys:['加湿器で水蒸気をふやす','大きくなる'],
+   s:'除湿機などで空気中の水蒸気をとりのぞく。室温が同じなら飽和水蒸気量は変わらないので、空気中の水蒸気量を減らせば、飽和水蒸気量に対する水蒸気量の割合（湿度）が小さくなるから。' },
+];
+const X = {L:150, R:490, C:320}, W = {L:270, R:270, C:360}, H = 42, PITCH = 76, TOP = 14;
+const NS = 'http://www.w3.org/2000/svg';
+const $ = id => document.getElementById(id);
+const look = new URLSearchParams(location.search).get('look');
+if (look === '1' || look === '3') document.body.classList.add('look' + look);
+
+let cur = 0, st = null, done = [0,0,0,0];
+
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+function start(k){
+  cur = k;
+  const p = P[k];
+  const cards = shuffle(p.slots.map(s => s[3]).concat(p.decoys)).map((t, i) => ({id:'k' + i, t}));
+  st = {cards, place:{}, sel:null, marks:null, peek:false};
+  p.slots.forEach(s => st.place[s[0]] = null);
+  $('qtext').textContent = p.q;
+  $('nwords').innerHTML = p.n.map(w => `<span class="nword">${w}</span>`).join('');
+  $('sbox').classList.add('hidden');
+  $('after').innerHTML = '';
+  setResult('', '');
+  $('peek').classList.remove('on');
+  renderTabs(); render();
+}
+
+function renderTabs(){
+  $('tabs').innerHTML = '';
+  P.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.className = 'tab' + (i === cur ? ' on' : '');
+    b.textContent = p.tab;
+    b.onclick = () => start(i);
+    $('tabs').appendChild(b);
+  });
+}
+
+function nodes(){
+  const p = P[cur], m = {};
+  p.slots.forEach(s => m[s[0]] = {id:s[0], col:s[1], row:s[2], ans:s[3], slot:true});
+  p.fixed.forEach(s => m[s[0]] = {id:s[0], col:s[1], row:s[2], ans:s[3], slot:false});
+  const extra = {};
+  p.merges.forEach(([lr, b, t]) => { if (t) extra[m[b].row] = 18; });
+  const rowY = r => { let y = TOP + r * PITCH; for (const k in extra) if (+k <= r) y += extra[k]; return y; };
+  for (const k in m){ const n = m[k]; n.x = X[n.col]; n.w = W[n.col]; n.y = rowY(n.row); }
+  return m;
+}
+
+function el(tag, attrs, parent){
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const LINE = {stroke:'#5f5a52', 'stroke-width':2, fill:'none'};
+function arrowTo(g, x, y1, y2){
+  el('line', Object.assign({x1:x, y1:y1, x2:x, y2:y2 - 7}, LINE), g);
+  el('path', {d:`M${x-6} ${y2-9} L${x} ${y2-1} L${x+6} ${y2-9} Z`, fill:'#5f5a52'}, g);
+}
+function label(g, x, y, t){
+  const e = el('text', {x:x + 9, y:y, class:'conn', 'dominant-baseline':'central'}, g);
+  e.textContent = t;
+}
+
+function render(){
+  const p = P[cur], m = nodes(), svg = $('map');
+  svg.innerHTML = '';
+  const h = Math.max(...Object.values(m).map(n => n.y)) + H + TOP;
+  svg.setAttribute('viewBox', `0 0 640 ${h}`);
+  const g = el('g', {}, svg);
+  p.arrows.forEach(([a, b, t]) => {
+    const A = m[a], B = m[b];
+    arrowTo(g, A.x, A.y + H, B.y);
+    if (t) label(g, A.x, (A.y + H + B.y) / 2, t);
+  });
+  p.splits.forEach(([a, [l, r]]) => {
+    const A = m[a], ym = (A.y + H + m[l].y) / 2;
+    el('line', Object.assign({x1:A.x, y1:A.y + H, x2:A.x, y2:ym}, LINE), g);
+    el('line', Object.assign({x1:m[l].x, y1:ym, x2:m[r].x, y2:ym}, LINE), g);
+    [l, r].forEach(k => el('line', Object.assign({x1:m[k].x, y1:ym, x2:m[k].x, y2:m[k].y}, LINE), g));
+  });
+  p.merges.forEach(([[l, r], b, t]) => {
+    const ym = m[l].y + H + 12, B = m[b];
+    [l, r].forEach(k => el('line', Object.assign({x1:m[k].x, y1:m[k].y + H, x2:m[k].x, y2:ym}, LINE), g));
+    el('line', Object.assign({x1:m[l].x, y1:ym, x2:m[r].x, y2:ym}, LINE), g);
+    arrowTo(g, B.x, ym, B.y);
+    if (t) label(g, B.x, (ym + B.y) / 2 + 1, t);
+  });
+  Object.values(m).forEach(n => {
+    const box = el('g', {class:'slot'}, svg);
+    const r = el('rect', {x:n.x - n.w / 2, y:n.y, width:n.w, height:H, rx:10}, box);
+    const tx = el('text', {x:n.x, y:n.y + H / 2, 'text-anchor':'middle', 'dominant-baseline':'central'}, box);
+    if (!n.slot){
+      r.setAttribute('fill', 'var(--given)'); tx.textContent = n.ans; box.style.cursor = 'default';
+      return;
+    }
+    const cid = st.place[n.id];
+    const mark = st.marks ? st.marks[n.id] : null;
+    if (st.peek){
+      r.setAttribute('fill', '#fff'); r.setAttribute('stroke', 'var(--empty)'); r.setAttribute('stroke-width', 2); r.setAttribute('stroke-dasharray', '6 5');
+      tx.textContent = n.ans; box.classList.add('peek');
+    } else if (cid){
+      box.classList.add('filled');
+      tx.textContent = st.cards.find(c => c.id === cid).t;
+      if (mark === true){ r.setAttribute('fill', 'var(--ok)'); tx.style.fill = 'var(--ok-ink)'; }
+      else if (mark === false){ r.setAttribute('fill', 'var(--ng)'); r.setAttribute('stroke', 'var(--ng-line)'); r.setAttribute('stroke-width', 3); }
+      else r.setAttribute('fill', 'var(--card)');
+    } else {
+      r.setAttribute('fill', '#fff'); r.setAttribute('stroke', st.sel ? 'var(--ink)' : 'var(--empty)');
+      r.setAttribute('stroke-width', st.sel ? 2.5 : 2); r.setAttribute('stroke-dasharray', '6 5');
+    }
+    box.addEventListener('click', () => tapSlot(n.id));
+  });
+  svg.querySelectorAll('.slot text').forEach(t => {
+    const w = +t.previousSibling.getAttribute('width') - 16;
+    if (t.getComputedTextLength() > w){ t.setAttribute('textLength', w); t.setAttribute('lengthAdjust', 'spacingAndGlyphs'); }
+  });
+  renderTray();
+}
+
+function renderTray(){
+  const used = new Set(Object.values(st.place).filter(Boolean));
+  const tray = $('tray'); tray.innerHTML = '';
+  st.cards.filter(c => !used.has(c.id)).forEach(c => {
+    const b = document.createElement('button');
+    b.className = 'card' + (st.sel === c.id ? ' sel' : '');
+    b.textContent = c.t;
+    b.onclick = () => { if (st.peek) return; st.sel = (st.sel === c.id ? null : c.id); render(); };
+    tray.appendChild(b);
+  });
+}
+
+function tapSlot(id){
+  if (st.peek) return;
+  const had = st.place[id];
+  if (st.sel){ st.place[id] = st.sel; st.sel = null; }
+  else if (had){ st.place[id] = null; }
+  else return;
+  st.marks = null; setResult('', ''); $('after').innerHTML = ''; $('sbox').classList.add('hidden');
+  render();
+}
+
+function setResult(t, cls){ const r = $('result'); r.textContent = t; r.className = 'result' + (cls ? ' ' + cls : ''); }
+
+function judge(){
+  const p = P[cur];
+  const base = {}; p.slots.forEach(s => base[s[0]] = s[3]);
+  const cands = [base];
+  if (p.swap){
+    const alt = Object.assign({}, base), [A, B] = p.swap;
+    A.forEach((a, i) => { alt[a] = base[B[i]]; alt[B[i]] = base[a]; });
+    cands.push(alt);
+  }
+  let best = null;
+  cands.forEach(c => {
+    const mk = {}; let n = 0;
+    p.slots.forEach(s => { const cid = st.place[s[0]]; const ok = !!cid && st.cards.find(x => x.id === cid).t === c[s[0]]; mk[s[0]] = cid ? ok : null; if (ok) n++; });
+    if (!best || n > best.n) best = {mk, n};
+  });
+  return best;
+}
+
+$('check').onclick = () => {
+  if (st.peek) return;
+  const p = P[cur], total = p.slots.length;
+  const empty = p.slots.filter(s => !st.place[s[0]]).length;
+  const b = judge();
+  st.marks = b.mk; render();
+  if (b.n === total){
+    done[cur]++;
+    setResult(`ぜんぶ正解！（この問題 ${done[cur]}回目）`, 'ok');
+    $('after').innerHTML = '';
+    [['Sの見本', () => { const s = $('sbox'); s.innerHTML = '<b>S（文章にする）の見本</b><br>' + p.s; s.classList.toggle('hidden'); }],
+     ['もう一回', () => start(cur)],
+     ['つぎの問題', () => start((cur + 1) % P.length)]].forEach(([t, f]) => {
+      const bt = document.createElement('button'); bt.className = 'btn'; bt.textContent = t; bt.onclick = f; $('after').appendChild(bt);
+    });
+  } else {
+    const wrong = Object.values(b.mk).filter(v => v === false).length;
+    const parts = [];
+    if (wrong) parts.push(`赤い枠が ${wrong}こ ちがう`);
+    if (empty) parts.push(`空いている枠が ${empty}こ`);
+    setResult(`${b.n} / ${total} 正解。` + parts.join('、'), 'ng');
+  }
+};
+$('reset').onclick = () => start(cur);
+$('conn').onclick = () => { document.body.classList.toggle('noconn'); $('conn').classList.toggle('on', !document.body.classList.contains('noconn')); };
+$('peek').onclick = () => { st.peek = !st.peek; st.sel = null; $('peek').classList.toggle('on', st.peek); render(); };
+
+start(0);
+</script>
+</body>
+</html>

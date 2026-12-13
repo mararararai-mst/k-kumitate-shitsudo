@@ -58,6 +58,7 @@ body.noconn .conn{display:none;}
 .side{display:flex; flex-direction:column; gap:12px;}
 .trayhead{font-size:14px; font-weight:700; color:var(--ink-soft); font-family:'Zen Maru Gothic',sans-serif;}
 .tray{display:flex; flex-wrap:wrap; gap:6px; align-content:flex-start; min-height:120px;}
+.trayhead .nw{white-space:nowrap;}
 .side.cleared .trayhead,.side.cleared .tray{display:none;}
 .card{border:3px solid transparent; background:var(--card); color:var(--card-ink); border-radius:10px; padding:5px 10px; font-size:15.5px; font-weight:700; font-family:inherit; cursor:pointer; min-height:40px; text-align:left; transition:transform .08s;}
 .card:active{transform:translateY(4px);}
@@ -97,7 +98,7 @@ body.noconn .conn{display:none;}
       </div>
       <div class="side">
         <div>
-          <div class="trayhead">カードをえらんで → 枠をタップ（入れた枠をタップすると もどる）</div>
+          <div class="trayhead">カードをえらんで → 枠をタップ<span class="nw">（入れた枠をタップすると もどる）。</span><span class="nw" id="decoyn"></span></div>
           <div class="tray" id="tray"></div>
         </div>
         <div class="btns">
@@ -175,6 +176,7 @@ function start(k){
   st = {cards, place:{}, sel:null, marks:null, hint:null};
   p.slots.forEach(s => st.place[s[0]] = null);
   $('qtext').textContent = p.q;
+  $('decoyn').textContent = `使わないカードが${String(p.decoys.length).replace(/[0-9]/g, d => String.fromCharCode(d.charCodeAt(0) + 0xFEE0))}枚 まじっているよ`;
   $('nwords').innerHTML = p.n.map(w => `<span class="nword">${w}</span>`).join('');
   $('sbox').classList.add('hidden');
   $('after').innerHTML = '';

@@ -52,7 +52,7 @@ h1{font-size:22px; font-weight:900; margin:0; letter-spacing:.04em;}
 .slot{cursor:pointer;}
 .slot text{font-size:16px; fill:var(--ink); pointer-events:none;}
 .slot.filled text{fill:var(--card-ink); font-weight:700;}
-.slot.peek text{fill:#8a8070;}
+.card.hint{border-color:var(--yama); box-shadow:0 0 0 3px var(--yama);}
 .conn{font-size:14px; fill:var(--ink-soft);}
 body.noconn .conn{display:none;}
 .side{display:flex; flex-direction:column; gap:12px;}
@@ -91,7 +91,7 @@ body.noconn .conn{display:none;}
       <div class="frame"><svg id="map" viewBox="0 0 640 520" role="img" aria-label="組み立ての枠"></svg>
         <div class="foot">
           <button class="btn small on" id="conn">つなぎの言葉</button>
-          <button class="btn small" id="peek">見本を見る</button>
+          <button class="btn small" id="peek">ヒント（１枚）</button>
           <span class="legend">横ならびの枠＝同時に考える（並列）。矢印＝「だから」の順番。</span>
         </div>
       </div>
@@ -172,7 +172,7 @@ function start(k){
   cur = k;
   const p = P[k];
   const cards = shuffle(p.slots.map(s => s[3]).concat(p.decoys)).map((t, i) => ({id:'k' + i, t}));
-  st = {cards, place:{}, sel:null, marks:null, peek:false};
+  st = {cards, place:{}, sel:null, marks:null, hint:null};
   p.slots.forEach(s => st.place[s[0]] = null);
   $('qtext').textContent = p.q;
   $('nwords').innerHTML = p.n.map(w => `<span class="nword">${w}</span>`).join('');
@@ -180,7 +180,6 @@ function start(k){
   $('after').innerHTML = '';
   document.querySelector('.side').classList.remove('cleared');
   setResult('', '');
-  $('peek').classList.remove('on');
   renderTabs(); render();
 }
 
@@ -256,10 +255,7 @@ function render(){
     }
     const cid = st.place[n.id];
     const mark = st.marks ? st.marks[n.id] : null;
-    if (st.peek){
-      r.setAttribute('fill', '#fff'); r.setAttribute('stroke', 'var(--empty)'); r.setAttribute('stroke-width', 2); r.setAttribute('stroke-dasharray', '6 5');
-      tx.textContent = n.ans; box.classList.add('peek');
-    } else if (cid){
+    if (cid){
       box.classList.add('filled');
       tx.textContent = st.cards.find(c => c.id === cid).t;
       if (mark === true){ r.setAttribute('fill', 'var(--ok)'); tx.style.fill = 'var(--ok-ink)'; }
@@ -268,6 +264,9 @@ function render(){
     } else {
       r.setAttribute('fill', '#fff'); r.setAttribute('stroke', st.sel ? 'var(--ink)' : 'var(--empty)');
       r.setAttribute('stroke-width', st.sel ? 2.5 : 2); r.setAttribute('stroke-dasharray', '6 5');
+    }
+    if (st.hint && st.hint.slot === n.id){
+      r.setAttribute('stroke', 'var(--yama)'); r.setAttribute('stroke-width', 6); r.removeAttribute('stroke-dasharray');
     }
     box.addEventListener('click', () => tapSlot(n.id));
   });
@@ -283,20 +282,19 @@ function renderTray(){
   const tray = $('tray'); tray.innerHTML = '';
   st.cards.filter(c => !used.has(c.id)).forEach(c => {
     const b = document.createElement('button');
-    b.className = 'card' + (st.sel === c.id ? ' sel' : '');
+    b.className = 'card' + (st.sel === c.id ? ' sel' : '') + (st.hint && st.hint.card === c.id ? ' hint' : '');
     b.textContent = c.t;
-    b.onclick = () => { if (st.peek) return; st.sel = (st.sel === c.id ? null : c.id); render(); };
+    b.onclick = () => { st.sel = (st.sel === c.id ? null : c.id); render(); };
     tray.appendChild(b);
   });
 }
 
 function tapSlot(id){
-  if (st.peek) return;
   const had = st.place[id];
   if (st.sel){ st.place[id] = st.sel; st.sel = null; }
   else if (had){ st.place[id] = null; }
   else return;
-  st.marks = null; setResult('', ''); $('after').innerHTML = ''; $('sbox').classList.add('hidden');
+  st.marks = null; st.hint = null; setResult('', ''); $('after').innerHTML = ''; $('sbox').classList.add('hidden');
   document.querySelector('.side').classList.remove('cleared');
   render();
 }
@@ -316,13 +314,13 @@ function judge(){
   cands.forEach(c => {
     const mk = {}; let n = 0;
     p.slots.forEach(s => { const cid = st.place[s[0]]; const ok = !!cid && st.cards.find(x => x.id === cid).t === c[s[0]]; mk[s[0]] = cid ? ok : null; if (ok) n++; });
-    if (!best || n > best.n) best = {mk, n};
+    if (!best || n > best.n) best = {mk, n, c};
   });
   return best;
 }
 
 $('check').onclick = () => {
-  if (st.peek) return;
+  st.hint = null;
   const p = P[cur], total = p.slots.length;
   const empty = p.slots.filter(s => !st.place[s[0]]).length;
   const b = judge();
@@ -347,7 +345,20 @@ $('check').onclick = () => {
 };
 $('reset').onclick = () => start(cur);
 $('conn').onclick = () => { document.body.classList.toggle('noconn'); $('conn').classList.toggle('on', !document.body.classList.contains('noconn')); };
-$('peek').onclick = () => { st.peek = !st.peek; st.sel = null; $('peek').classList.toggle('on', st.peek); render(); };
+/* ヒント（１枚）：まだ正しく入っていない枠を上から１つだけ光らせ、そこに入るカードも光らせる */
+$('peek').onclick = () => {
+  const p = P[cur], b = judge();
+  const order = p.slots.slice().sort((x, y) => x[2] - y[2] || x[1] - y[1]);
+  const s = order.find(x => b.mk[x[0]] !== true);
+  if (!s){ st.hint = null; setResult('ぜんぶ入っています。「答え合わせ」を押そう', ''); render(); return; }
+  const want = b.c[s[0]];
+  const used = new Set(Object.values(st.place).filter(Boolean));
+  const card = st.cards.find(c => c.t === want && !used.has(c.id));
+  st.hint = {slot:s[0], card:card ? card.id : null}; st.sel = null;
+  setResult(card ? 'ヒント：光っている枠には、光っているカードが入る'
+                 : `ヒント：光っている枠には「${want}」が入る（ほかの枠に入れたカードをもどそう）`, '');
+  render();
+};
 
 start(0);
 </script>

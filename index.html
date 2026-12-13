@@ -46,9 +46,9 @@ h1{font-size:22px; font-weight:900; margin:0; letter-spacing:.04em;}
 .qtext{font-size:20px; font-weight:700;}
 .nline{display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:6px 0 2px;}
 .nword{font-size:15px; background:var(--given); border-radius:8px; padding:3px 10px;}
-.main{display:grid; grid-template-columns:minmax(0,1.75fr) minmax(250px,1fr); gap:16px; margin-top:12px; align-items:start;}
+.main{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(280px,1fr); gap:16px; margin-top:12px; align-items:start;}
 @media (max-width:860px){ .main{grid-template-columns:1fr; gap:10px;} .tabs{margin-left:0;} .frame svg{max-height:52vh;} }
-.frame svg{display:block; width:100%; height:auto; max-height:calc(100vh - 232px); min-height:320px;}
+.frame svg{display:block; width:100%; height:auto; max-height:calc(100vh - 232px);}
 .slot{cursor:pointer;}
 .slot text{font-size:16px; fill:var(--ink); pointer-events:none;}
 .slot.filled text{fill:var(--card-ink); font-weight:700;}
@@ -58,6 +58,7 @@ body.noconn .conn{display:none;}
 .side{display:flex; flex-direction:column; gap:12px;}
 .trayhead{font-size:14px; font-weight:700; color:var(--ink-soft); font-family:'Zen Maru Gothic',sans-serif;}
 .tray{display:flex; flex-wrap:wrap; gap:6px; align-content:flex-start; min-height:120px;}
+.side.cleared .trayhead,.side.cleared .tray{display:none;}
 .card{border:3px solid transparent; background:var(--card); color:var(--card-ink); border-radius:10px; padding:5px 10px; font-size:15.5px; font-weight:700; font-family:inherit; cursor:pointer; min-height:40px; text-align:left; transition:transform .08s;}
 .card:active{transform:translateY(4px);}
 .card.sel{border-color:var(--ink);}
@@ -68,10 +69,10 @@ body.noconn .conn{display:none;}
 .btn.on{outline:3px solid var(--ink); outline-offset:-3px;}
 .result{min-height:48px; font-size:17px; font-weight:900; line-height:1.4;}
 .result.ok{color:var(--ok-ink);} .result.ng{color:var(--ng-line);}
-.sbox{background:var(--given); border-radius:12px; padding:10px 12px; font-size:16px; line-height:1.8;}
+.sbox{background:var(--given); border-radius:12px; padding:8px 12px; font-size:16px; line-height:1.65;}
 .sbox b{font-family:'Zen Maru Gothic',sans-serif;}
 .hidden{display:none !important;}
-.legend{font-size:13px; color:var(--ink-soft); line-height:1.5;}
+.legend{font-size:12.5px; color:var(--ink-soft); line-height:1.5;}
 .foot{display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:8px;}
 .btn.small{font-size:14px; padding:8px 12px; min-height:40px;}
 </style>
@@ -91,7 +92,7 @@ body.noconn .conn{display:none;}
         <div class="foot">
           <button class="btn small on" id="conn">つなぎの言葉</button>
           <button class="btn small" id="peek">見本を見る</button>
-          <span class="legend">横にならぶ枠＝同時に考えること（並列）。矢印＝「だから」の順番。</span>
+          <span class="legend">横ならびの枠＝同時に考える（並列）。矢印＝「だから」の順番。</span>
         </div>
       </div>
       <div class="side">
@@ -157,7 +158,7 @@ const P = [
    decoys:['外の気温が高い','大きくなる'],
    s:'外の気温が低いと、窓ガラスが冷える。窓付近の空気はガラスにふれて冷やされ、温度が露点より低くなる。すると、窓付近の飽和水蒸気量が部屋の中の水蒸気量より小さくなり、含みきれなくなった水蒸気が水滴となって窓ガラスの内側につく（結露する）。' },
 ];
-const X = {L:150, R:490, C:320}, W = {L:270, R:270, C:360}, H = 42, PITCH = 76, TOP = 14;
+const X = {L:150, R:490, C:320}, W = {L:270, R:270, C:360}, H = 42, PITCH = 66, TOP = 14;
 const NS = 'http://www.w3.org/2000/svg';
 const $ = id => document.getElementById(id);
 const look = new URLSearchParams(location.search).get('look');
@@ -177,6 +178,7 @@ function start(k){
   $('nwords').innerHTML = p.n.map(w => `<span class="nword">${w}</span>`).join('');
   $('sbox').classList.add('hidden');
   $('after').innerHTML = '';
+  document.querySelector('.side').classList.remove('cleared');
   setResult('', '');
   $('peek').classList.remove('on');
   renderTabs(); render();
@@ -295,6 +297,7 @@ function tapSlot(id){
   else if (had){ st.place[id] = null; }
   else return;
   st.marks = null; setResult('', ''); $('after').innerHTML = ''; $('sbox').classList.add('hidden');
+  document.querySelector('.side').classList.remove('cleared');
   render();
 }
 
@@ -327,6 +330,7 @@ $('check').onclick = () => {
   if (b.n === total){
     done[cur]++;
     setResult(`ぜんぶ正解！（この問題 ${done[cur]}回目）`, 'ok');
+    document.querySelector('.side').classList.add('cleared');
     $('after').innerHTML = '';
     [['Sの見本', () => { const s = $('sbox'); s.innerHTML = '<b>S（文章にする）の見本</b><br>' + p.s; s.classList.toggle('hidden'); }],
      ['もう一回', () => start(cur)],

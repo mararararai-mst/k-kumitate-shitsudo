@@ -32,7 +32,7 @@ body{
   -webkit-tap-highlight-color:transparent;
 }
 h1,.tab,.btn,.qhead,.result{font-family:'Zen Maru Gothic','Hiragino Maru Gothic ProN','BIZ UDPGothic','Meiryo',sans-serif;}
-.wrap{max-width:1240px; margin:0 auto; padding:10px 16px 12px;}
+.wrap{max-width:1240px; margin:0 auto; padding:10px 16px 12px; zoom:var(--z,1);}
 header{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:10px; color:var(--on-ground);}
 h1{font-size:22px; font-weight:900; margin:0; letter-spacing:.04em;}
 .sub{font-size:14px; font-weight:700; opacity:.85;}
@@ -48,7 +48,7 @@ h1{font-size:22px; font-weight:900; margin:0; letter-spacing:.04em;}
 .nword{font-size:15px; background:var(--given); border-radius:8px; padding:3px 10px;}
 .main{display:grid; grid-template-columns:minmax(0,1.25fr) minmax(280px,1fr); gap:16px; margin-top:12px; align-items:start;}
 @media (max-width:860px){ .main{grid-template-columns:1fr; gap:10px;} .tabs{margin-left:0;} .frame svg{max-height:52vh;} }
-.frame svg{display:block; width:100%; height:auto; max-height:calc(100vh - 232px);}
+.frame svg{display:block; width:100%; height:auto; max-height:calc(100vh / var(--z,1) - 232px);}
 .slot{cursor:pointer;}
 .slot text{font-size:16px; fill:var(--ink); pointer-events:none;}
 .slot.filled text{fill:var(--card-ink); font-weight:700;}
@@ -361,6 +361,14 @@ $('peek').onclick = () => {
                  : `ヒント：光っている枠には「${want}」が入る（ほかの枠に入れたカードをもどそう）`, '');
   render();
 };
+
+/* 画面が大きいときは全体を拡大する。1024×700で収まる並びを基準に、幅と高さの小さいほうに合わせる */
+function fitZoom(){
+  const z = Math.max(1, Math.min(innerWidth / 1024, innerHeight / 700));
+  document.documentElement.style.setProperty('--z', z.toFixed(3));
+}
+addEventListener('resize', fitZoom);
+fitZoom();
 
 start(0);
 </script>

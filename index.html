@@ -36,8 +36,8 @@ h1,.tab,.btn,.qhead,.result{font-family:'Zen Maru Gothic','Hiragino Maru Gothic 
 header{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-bottom:10px; color:var(--on-ground);}
 h1{font-size:22px; font-weight:900; margin:0; letter-spacing:.04em;}
 .sub{font-size:14px; font-weight:700; opacity:.85;}
-.tabs{display:flex; gap:8px; flex-wrap:wrap; margin-left:auto;}
-.tab{border:3px solid transparent; background:var(--panel); color:var(--ink); border-radius:12px; padding:8px 14px; font-size:15px; font-weight:700; cursor:pointer; min-height:44px; transition:transform .08s;}
+.tabs{display:flex; gap:6px; flex-wrap:wrap; margin-left:auto;}
+.tab{border:3px solid transparent; background:var(--panel); color:var(--ink); border-radius:12px; padding:8px 10px; font-size:15px; font-weight:700; cursor:pointer; min-height:44px; transition:transform .08s;}
 .tab:active{transform:translateY(4px);}
 .tab.on{box-shadow:inset 0 0 0 3px var(--ink);}
 .panel{background:var(--panel); border-radius:18px; padding:14px 18px 16px;}
@@ -147,6 +147,15 @@ const P = [
    splits:[['a',['b','c']]], merges:[[['f','g'],'h','']], swap:[['b','d','f'],['c','e','g']],
    decoys:['加湿器で水蒸気をふやす','大きくなる'],
    s:'除湿機などで空気中の水蒸気をとりのぞく。室温が同じなら飽和水蒸気量は変わらないので、空気中の水蒸気量を減らせば、飽和水蒸気量に対する水蒸気量の割合（湿度）が小さくなるから。' },
+ { tab:'⑤ 窓の結露', q:'冬に、部屋の窓ガラスの内側に水滴がつく（結露する）のはなぜか', n:['外の気温','窓付近の温度','露点','窓付近の飽和水蒸気量','部屋の中の水蒸気量'],
+   slots:[['a','C',0,'外の気温が低い'],['b','C',1,'窓ガラスが冷える'],['c','C',2,'窓付近の温度が露点より低くなる'],
+          ['d','L',3,'部屋の中の水蒸気量'],['e','R',3,'窓付近の飽和水蒸気量'],['f','L',4,'そのまま'],['g','R',4,'小さくなる'],
+          ['h','C',5,'含みきれなくなった水蒸気が水滴になる'],['i','C',6,'窓ガラスの内側につく（結露）']],
+   fixed:[],
+   arrows:[['a','b','外の冷たい空気で'],['b','c','ガラスにふれた空気が冷やされて'],['d','f',''],['e','g',''],['h','i','']],
+   splits:[['c',['d','e']]], merges:[[['f','g'],'h','飽和水蒸気量より水蒸気量のほうが多い']], swap:[['d','f'],['e','g']],
+   decoys:['外の気温が高い','大きくなる'],
+   s:'外の気温が低いと、窓ガラスが冷える。窓付近の空気はガラスにふれて冷やされ、温度が露点より低くなる。すると、窓付近の飽和水蒸気量が部屋の中の水蒸気量より小さくなり、含みきれなくなった水蒸気が水滴となって窓ガラスの内側につく（結露する）。' },
 ];
 const X = {L:150, R:490, C:320}, W = {L:270, R:270, C:360}, H = 42, PITCH = 76, TOP = 14;
 const NS = 'http://www.w3.org/2000/svg';
@@ -154,7 +163,7 @@ const $ = id => document.getElementById(id);
 const look = new URLSearchParams(location.search).get('look');
 if (look === '1' || look === '3') document.body.classList.add('look' + look);
 
-let cur = 0, st = null, done = [0,0,0,0];
+let cur = 0, st = null, done = P.map(() => 0);
 
 function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 
